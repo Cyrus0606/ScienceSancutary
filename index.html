@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="ss-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScienceSanctuary — Learn Physics & Chemistry</title>
+  <!-- Apply saved theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pp_phy_theme_v1') || localStorage.getItem('ss_portal_theme_v1');
+        var r = document.documentElement;
+        r.classList.remove('ss-light', 'ss-dark', 'dark');
+        if (t === 'dark') { r.classList.add('ss-dark', 'dark'); }
+        else { r.classList.add('ss-light'); }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body class="antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[66px] py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#059669] border-2 border-[#1d4ed8] flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/>
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-bold tracking-tight">
+            Science<span class="text-[#2563eb] dark:text-[#60a5fa]">Sanctuary</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openPathSettingsModal()"
+          class="px-3.5 py-2 rounded-full ss-btn-secondary text-xs sm:text-sm flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Links</span>
+        </button>
+
+        <button id="ss-theme-toggle" type="button" onclick="togglePortalTheme()"
+          class="w-9 h-9 rounded-full flex items-center justify-center ss-btn-secondary text-sm shrink-0"
+          title="Toggle Light / Dark Theme">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PORTAL BODY -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- HERO SECTION (Khan Academy-inspired clear, student-first voice) -->
+    <section class="ss-card p-7 sm:p-10 lg:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.12]">
+            Learn <span class="text-[#2563eb] dark:text-[#60a5fa]">Physics</span> and <span class="text-[#059669] dark:text-[#34d399]">Chemistry</span><br>
+            at your own pace.
+          </h1>
+          <p class="text-base ss-subtext max-w-xl leading-relaxed">
+            Build a solid understanding of how the physical and chemical world works. Review key ideas, practice with instant feedback, and fill in gaps one question at a time.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a id="hero-phy-link" href="./PhysicsParadise/index.html" class="ss-btn-phy px-7 py-3.5 text-sm sm:text-base inline-flex items-center gap-2">
+              <span>Start Physics</span>
+              <span>→</span>
+            </a>
+            <a id="hero-chem-link" href="./ChemistryPlayground/index.html" class="ss-btn-chem px-7 py-3.5 text-sm sm:text-base inline-flex items-center gap-2">
+              <span>Start Chemistry</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Local Progress Snapshot -->
+        <div class="lg:col-span-5">
+          <div id="ss-progress-card" class="ss-surface rounded-2xl p-5 sm:p-6 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT LAUNCHER CARDS -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Courses</h2>
+        <p class="text-sm ss-subtext mt-1">Pick a subject to jump into concept sheets, active recall, and practice problems.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: PhysicsParadise -->
+        <div class="ss-card ss-card-interactive p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border-2 border-blue-500/30 text-[#2563eb] dark:text-[#60a5fa] flex items-center justify-center shrink-0">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono ss-muted pt-1">7 Units · Core &amp; Electives</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-2xl font-bold">PhysicsParadise</h3>
+              <p class="text-sm ss-subtext leading-relaxed">
+                Explore how forces, motion, heat, waves, electricity, and atoms behave. Study clear formula guides, test your memory, and work through practice problems with step-by-step explanations.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t ss-divider flex items-center justify-between gap-3">
+            <span id="card-phy-stat" class="text-xs font-mono ss-muted">Ready to start</span>
+            <a id="card-phy-link" href="./PhysicsParadise/index.html"
+              class="ss-btn-phy px-6 py-2.5 text-sm inline-flex items-center gap-2 shrink-0">
+              <span>Go to Physics</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: ChemistryPlayground -->
+        <div class="ss-card ss-card-interactive p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border-2 border-emerald-500/30 text-[#059669] dark:text-[#34d399] flex items-center justify-center shrink-0">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v5.5L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8.5V3"/>
+                  <path stroke-linecap="round" d="M7.5 14h9"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono ss-muted pt-1">Core &amp; Organic</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-2xl font-bold">ChemistryPlayground</h3>
+              <p class="text-sm ss-subtext leading-relaxed">
+                Master atoms, bonding, reactions, and organic synthesis step by step. Practice reagents and conditions, drill naming rules, and review missed questions anytime.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t ss-divider flex items-center justify-between gap-3">
+            <span id="card-chem-stat" class="text-xs font-mono ss-muted">Ready to start</span>
+            <a id="card-chem-link" href="./ChemistryPlayground/index.html"
+              class="ss-btn-chem px-6 py-2.5 text-sm inline-flex items-center gap-2 shrink-0">
+              <span>Go to Chemistry</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- APP PATHS CONFIGURATION MODAL -->
+  <div id="path-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="ss-card max-w-lg w-full overflow-hidden">
+      <div class="p-5 border-b ss-divider flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Course Links</h3>
+          <p class="text-xs ss-muted">Point each button to a local folder or a hosted URL.</p>
+        </div>
+        <button type="button" onclick="closePathSettingsModal()" class="text-2xl px-2 ss-muted hover:opacity-75">&times;</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs ss-muted mb-1">PhysicsParadise path or URL</label>
+          <input id="inp-phy-url" type="text" class="w-full px-3.5 py-2.5 rounded-xl ss-input font-mono text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs ss-muted mb-1">ChemistryPlayground path or URL</label>
+          <input id="inp-chem-url" type="text" class="w-full px-3.5 py-2.5 rounded-xl ss-input font-mono text-xs sm:text-sm" />
+        </div>
+        <div id="path-save-msg" class="hidden text-xs px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300"></div>
+        <div class="flex flex-wrap justify-between gap-2 pt-1">
+          <button type="button" onclick="resetDefaultPaths()" class="px-4 py-2 rounded-xl ss-btn-secondary text-xs">Reset Defaults</button>
+          <button type="button" onclick="saveCustomPaths()" class="px-5 py-2 rounded-xl ss-btn-phy text-xs sm:text-sm">Save Links</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="portal.js?v=2"></script>
+</body>
+</html>
