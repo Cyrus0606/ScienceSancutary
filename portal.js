@@ -5,9 +5,12 @@
   'use strict';
 
   const PATHS_KEY = 'ss_portal_paths_v1';
+
+  // Defaults point at the live GitHub Pages sites so the progress
+  // snapshot can read localStorage from the same origin.
   const DEFAULT_PATHS = {
-    phy: './PhysicsParadise/index.html',
-    chem: './ChemistryPlayground/index.html'
+    phy: 'https://cyrus0606.github.io/phy_paradise/',
+    chem: 'https://cyrus0606.github.io/chem_playground/'
   };
 
   function getSavedPaths() {
@@ -152,9 +155,10 @@
   window.resetDefaultPaths = function () {
     localStorage.removeItem(PATHS_KEY);
     applyLinks();
-    window.openPathSettingsModal();
+    document.getElementById('inp-phy-url').value = DEFAULT_PATHS.phy;
+    document.getElementById('inp-chem-url').value = DEFAULT_PATHS.chem;
     const msg = document.getElementById('path-save-msg');
-    msg.textContent = 'Reset to default relative paths (./PhysicsParadise/index.html & ./ChemistryPlayground/index.html).';
+    msg.textContent = 'Reset to default URLs (phy_paradise & chem_playground on GitHub Pages).';
     msg.classList.remove('hidden');
   };
 
